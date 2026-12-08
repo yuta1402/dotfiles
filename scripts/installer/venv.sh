@@ -1,23 +1,20 @@
 #!/usr/bin/env bash
 
-set -eu
+set -euo pipefail
 
 PREFIX="${HOME}/.venv"
 VENV_NAME="nvim-python3"
+VENV_PATH="${PREFIX}/${VENV_NAME}"
+MISE="${HOME}/bin/mise"
 
-if [ -d "${PREFIX}/${VENV_NAME}" ]; then
-    echo "${PREFIX}/${VENV_NAME} is already installed"
+if [ -d "${VENV_PATH}" ]; then
+    echo "${VENV_PATH} is already installed"
     exit 0
 fi
 
-# use asdf
-source "${HOME}/.asdf/asdf.sh"
-
-# set up venv
+# Set up venv
 mkdir -p "${PREFIX}"
-python -m venv "${PREFIX}/${VENV_NAME}"
+"${MISE}" exec -- python -m venv "${VENV_PATH}"
 
-# install pynvim
-source "${PREFIX}/${VENV_NAME}/bin/activate"
-pip install pynvim
-deactivate
+# Install pynvim
+"${VENV_PATH}/bin/python" -m pip install pynvim

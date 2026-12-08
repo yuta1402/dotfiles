@@ -8,7 +8,8 @@ remove()
     rm -rf "${2}"
 }
 
-remove "asdf" "${HOME}/.asdf"
-remove "mise" "${HOME}/bin/mise"
+echo "Removing mise"
+mise implode --yes
+
 remove "sheldon" "${HOME}/bin/sheldon"
 remove "venv" "${HOME}/.venv"
