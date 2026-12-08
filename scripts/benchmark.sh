@@ -18,11 +18,6 @@ fi
 command="${1}"
 name="${2}"
 
-# asdf
-if [ -f "${HOME}/.asdf/asdf.sh" ]; then
-    . $HOME/.asdf/asdf.sh
-fi
-
 hyperfine "${command}" \
     --show-output \
     --warmup 3 \
@@ -30,14 +25,8 @@ hyperfine "${command}" \
     --export-json bench.json \
     > /dev/null
 
-mean_time=$(cat bench.json | jq '.results[0].mean * 1000 | tostring')
-
-cat<<EOF
-[
-    {
-        "name": "${name}",
-        "unit": "millisecond",
-        "value": ${mean_time}
-    }
-]
-EOF
+jq --arg name "${name}" '[{
+    name: $name,
+    unit: "millisecond",
+    value: ((.results[0].summary.time_wall_clock.mean // .results[0].mean) * 1000)
+}]' bench.json

@@ -20,22 +20,22 @@ jobs:
     runs-on: ${{ matrix.os }}
 
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v6
         with:
           submodules: true
           fetch-depth: 0
 
-      - name: Cache asdf
-        uses: actions/cache@v3
+      - name: Cache mise tools
+        uses: actions/cache@v5
         with:
-          path: ~/.asdf
-          key: ${{ runner.os }}-asdf-${{ hashFiles('./scripts/installer/asdf.sh', '.tool-versions') }}
+          path: ~/.local/share/mise/installs
+          key: ${{ matrix.os }}-${{ runner.arch }}-mise-${{ hashFiles('scripts/installer/mise.sh', '.tool-versions') }}
 
       - name: Cache venv
-        uses: actions/cache@v3
+        uses: actions/cache@v5
         with:
           path: ~/.venv
-          key: ${{ runner.os }}-asdf-${{ hashFiles('./scripts/installer/venv.sh', '.tool-versions') }}
+          key: ${{ matrix.os }}-${{ runner.arch }}-mise-venv-${{ hashFiles('scripts/installer/mise.sh', 'scripts/installer/venv.sh', '.tool-versions') }}
 
       - name: Install test dependencies
         if: runner.os == 'linux'
@@ -53,17 +53,17 @@ jobs:
 
       - name: Install dotfiles
         env:
-          github_token: ${{ secrets.github_token }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: make init
 
       - name: Run zsh benchmark
         run: |
-          ./scripts/benchmark.sh 'zsh -i -c exit' 'zsh load time (${{ runner.os }})' > zsh-benchmark-result.json
+          "$HOME/bin/mise" exec -- ./scripts/benchmark.sh 'zsh -i -c exit' 'zsh load time (${{ runner.os }})' > zsh-benchmark-result.json
           cat zsh-benchmark-result.json
 
       - name: Run neovim benchmark
         run: |
-          ./scripts/benchmark.sh 'nvim --headless -c q' 'nvim load time (${{ runner.os }})' > nvim-benchmark-result.json
+          "$HOME/bin/mise" exec -- ./scripts/benchmark.sh 'nvim --headless -c q' 'nvim load time (${{ runner.os }})' > nvim-benchmark-result.json
           cat nvim-benchmark-result.json
 
       - name: Store zsh benchmark result

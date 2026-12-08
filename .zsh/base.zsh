@@ -1,5 +1,10 @@
 # 補完を有効にする
-autoload -U compinit && compinit
+autoload -U compinit
+if [[ -t 0 ]]; then
+    compinit
+else
+    compinit -i
+fi
 # 補完で小文字でも大文字でもマッチさせる
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'
 # 補完候補一覧をカラー表示
