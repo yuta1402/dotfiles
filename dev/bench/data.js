@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1762934892026,
+  "lastUpdate": 1796718701228,
   "repoUrl": "https://github.com/yuta1402/dotfiles",
   "entries": {
     "Zsh Benchmark": [
@@ -2261,6 +2261,35 @@ window.BENCHMARK_DATA = {
           {
             "name": "zsh load time (Linux)",
             "value": 45.23137044000001,
+            "unit": "millisecond"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "yuta1402souja@live.jp",
+            "name": "guts",
+            "username": "yuta1402"
+          },
+          "committer": {
+            "email": "yuta1402souja@live.jp",
+            "name": "guts",
+            "username": "yuta1402"
+          },
+          "distinct": true,
+          "id": "ae2cab8f55c063af675a8617074745f08d235f1d",
+          "message": "Use mise in GitHub Actions benchmarks",
+          "timestamp": "2026-12-08T17:30:18+09:00",
+          "tree_id": "c93e1a4d0fbd7e75f0c9def66a38313849637246",
+          "url": "https://github.com/yuta1402/dotfiles/commit/ae2cab8f55c063af675a8617074745f08d235f1d"
+        },
+        "date": 1796718700762,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "zsh load time (Linux)",
+            "value": 323.47144938,
             "unit": "millisecond"
           }
         ]
